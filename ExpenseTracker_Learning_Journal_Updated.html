@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Expense Tracker | Engineering Learning Journal</title>
+<style>
+:root{--ink:#20212a;--muted:#646b78;--paper:#f5f6fa;--card:#fff;--accent:#6558d3;--accent-soft:#efedff;--green:#19734b;--green-soft:#e9f7ef;--amber:#8a5a08;--amber-soft:#fff5df;--line:#e6e8ef;--code:#171923}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(130deg,#211d45,#5147a5 65%,#786ce0);color:#fff;padding:52px 22px 42px}header .wrap,main{max-width:920px;margin:auto}header .eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.75rem;opacity:.8;font-weight:700}h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.1;margin:12px 0}header p{max-width:680px;color:#e5e2ff;margin:14px 0 0}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #ffffff55;border-radius:999px;padding:5px 11px;font-size:.8rem}
+main{padding:28px 18px 70px}.intro,.chapter,.correction,.exercise,.principle{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:23px;margin:18px 0;box-shadow:0 5px 20px #24244a08}.chapter h2{font-size:1.45rem;margin:0 0 5px}.chapter h3{font-size:1.05rem;margin:22px 0 7px}.kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:800}.muted{color:var(--muted)}.callout{padding:13px 15px;border-radius:10px;background:var(--accent-soft);border-left:4px solid var(--accent);margin:14px 0}.good{background:var(--green-soft);border-left-color:var(--green)}.warn{background:var(--amber-soft);border-left-color:#d49a28}code{font-family:Consolas,Monaco,monospace;background:#f0f1f5;padding:2px 5px;border-radius:5px;font-size:.92em}pre{background:var(--code);color:#f2f2f7;padding:16px;border-radius:11px;overflow:auto;line-height:1.55}pre code{background:none;padding:0;color:inherit}.flow{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px 0}.node{background:#f1efff;border:1px solid #dcd7ff;border-radius:10px;padding:11px 14px;text-align:center;font-weight:700}.arrow{color:var(--accent);font-weight:900;font-size:1.2rem}.table{width:100%;border-collapse:collapse;margin:12px 0}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.table th{color:var(--muted);font-size:.85rem}.small{font-size:.9rem}.tag{display:inline-block;background:#f0efff;color:#5145bd;border-radius:6px;padding:2px 7px;font-size:.78rem;font-weight:700}footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px}
+@media(max-width:600px){.intro,.chapter,.correction,.exercise,.principle{padding:17px}.table{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Expense Tracker · Developer Field Notes</div>
+  <h1>The Engineering<br/>Learning Journal</h1>
+  <p>A living record of the ideas, decisions, code patterns and lessons behind this app. Not just what we type — why it belongs there.</p>
+  <div class="meta"><span class="pill">JavaScript</span><span class="pill">React Native</span><span class="pill">Android</span><span class="pill">Learn by building</span></div>
+</div></header>
+<main>
+<section class="intro">
+  <div class="kicker">How to use this journal</div>
+  <h2>Build understanding, not muscle memory.</h2>
+  <p>This document follows the order in which concepts are introduced in the project. Each entry captures the purpose, the mental model, important code, common mistakes and interview-ready takeaways.</p>
+  <div class="callout good"><strong>Working agreement:</strong> The learner writes meaningful parts of the code. The mentor explains each important line, reviews the result, gives hints before full solutions, and distinguishes essential engineering knowledge from optional detail.</div>
+  <p class="muted small">Last updated: 20 December 2026 · Entries 1–9</p>
+</section>
+
+<section class="chapter">
+  <div class="kicker">01 · Project foundation</div>
+  <h2>Know the journey before changing the code</h2>
+  <p>We are building an Android-first expense tracker with React Native and JavaScript. The project is intended to grow in stages: first a reliable app shell, then local data storage, transaction entry, notification capture, voice parsing and local analytics.</p>
+  <h3>GUI-first workflow</h3>
+  <ul>
+    <li><strong>VS Code:</strong> primary workspace for JavaScript, project files and source-code navigation.</li>
+    <li><strong>Android Studio:</strong> Android SDK management, Gradle settings, emulator and native Android troubleshooting.</li>
+    <li><strong>Physical Android phone:</strong> practical testing, especially for real device behaviour such as notifications and voice input.</li>
+    <li><strong>Terminal:</strong> used when a task genuinely needs a command-line operation. Commands should be explained, not memorised blindly.</li>
+  </ul>
+  <div class="callout"><strong>Engineering habit:</strong> Prefer the simplest tool that makes the task understandable and repeatable. GUI-first does not mean terminal-never; it means the terminal is used intentionally.</div>
+</section>
+
+<section class="chapter">
+  <div class="kicker">02 · React Native project structure</div>
+  <h2>Three files, three different responsibilities</h2>
+  <p>One important distinction: <code>index.js</code> is the JavaScript registration entry point. The root <code>App.js</code> is the root component module. Our <code>src/app/App.js</code> is where we keep the app's actual top-level UI composition.</p>
+  <div class="flow" aria-label="Application startup flow">
+    <div class="node">index.js<br/><span class="muted small">registers app</span></div><span class="arrow">→</span>
+    <div class="node">Root App.js<br/><span class="muted small">exports root component</span></div><span class="arrow">→</span>
+    <div class="node">src/app/App.js<br/><span class="muted small">our app component</span></div>
+  </div>
+  <h3><code>index.js</code> — registration point</h3>
+  <p>React Native uses this file to register the root component under the application name. It is the bridge between the native Android app startup and the JavaScript component tree.</p>
+  <pre><code>import {AppRegistry} from 'react-native';
+import App from './App';
+import {name as appName} from './app.json';
+
+AppRegistry.registerComponent(appName, () =&gt; App);</code></pre>
+  <ul>
+    <li><code>AppRegistry</code> is React Native's API for registering the root component.</li>
+    <li><code>appName</code> is read from the project's app configuration so the registered name matches the native project.</li>
+    <li><code>registerComponent</code> gives React Native a function that returns the root component to render.</li>
+  </ul>
+  <h3>Root <code>App.js</code> — thin root module</h3>
+  <p>We use this file as a small hand-off to our source folder. It keeps the standard React Native entry arrangement intact while allowing the real app code to live under <code>src</code>.</p>
+  <pre><code>import App from './src/app/App';
+
+export default App;</code></pre>
+  <ul>
+    <li><code>import App from './src/app/App'</code> loads the default export from that module.</li>
+    <li><code>export default App</code> makes the imported component the default export of this root module.</li>
+    <li>The extension <code>.js</code> can normally be omitted because Metro's module resolver resolves it.</li>
+  </ul>
+  <h3><code>src/app/App.js</code> — application composition</h3>
+  <p>This is our app's top-level React component. As the project grows, this is a sensible place to compose navigation and app-wide providers. It should not become a giant file containing every feature.</p>
+  <div class="callout warn"><strong>Terminology correction:</strong> It is easy to call <code>App.js</code> the “entry point” casually. More precisely, <code>index.js</code> is the React Native registration entry point; root <code>App.js</code> is the root component module. Keeping these names precise helps when debugging startup problems.</div>
+</section>
+
+<section class="chapter">
+  <div class="kicker">03 · Modules and exports</div>
+  <h2>Export makes code reusable across files</h2>
+  <p>Your answer was correct in its central idea: exports allow another module to use something defined in this module. JavaScript modules provide two common export styles.</p>
+  <h3>Default export</h3>
+  <pre><code>// ExpenseCard.js
+function ExpenseCard() {
+  return null;
+}
+
+export default ExpenseCard;</code></pre>
+  <p>A module can have one default export. The importing file chooses the local name:</p>
+  <pre><code>import Card from './ExpenseCard';
+// Also valid:
+import ExpenseCard from './ExpenseCard';</code></pre>
+  <p>The imported name does not have to match the original function name. The module path identifies the file; the local identifier is your chosen name.</p>
+  <h3>Named export</h3>
+  <pre><code>// expenseHelpers.js
+export function formatRupees(amount) {
+  return `₹${amount}`;
+}
+
+export const DEFAULT_CURRENCY = 'INR';</code></pre>
+  <p>Named imports use the exported identifier in braces. You may rename it with <code>as</code>:</p>
+  <pre><code>import {formatRupees} from './expenseHelpers';
+import {formatRupees as formatMoney} from './expenseHelpers';</code></pre>
+  <h3>Default and named exports from the same file</h3>
+  <pre><code>// file1.js
+const xyz = 'default value';
+const abc = 'named value';
+
+export default xyz;
+export {abc};
+
+// file2.js
+import A, {abc as B} from './file1';</code></pre>
+  <p>In the import above, <code>A</code> receives the default export and <code>B</code> receives the named export <code>abc</code>. The comma between the default import and the named-import braces is required.</p>
+  <div class="callout warn"><strong>Syntax correction:</strong> <code>import A {abc as B} from 'file1.js'</code> is invalid syntax. Write <code>import A, {abc as B} from './file1.js';</code>. Relative file paths usually begin with <code>./</code> or <code>../</code>.</div>
+  <h3>Can the same component be both default and named?</h3>
+  <pre><code>function ExpenseCard() {
+  return null;
+}
+
+export default ExpenseCard;
+export {ExpenseCard};</code></pre>
+  <p>Yes. This is valid: the same binding is exposed as the default export and as a named export. In most files, choose the style that makes the module's API clearest; exporting the same thing twice is allowed but not always necessary.</p>
+  <h3>When should we use which?</h3>
+  <table class="table"><thead><tr><th>Default export</th><th>Named export</th></tr></thead><tbody>
+    <tr><td>Often useful when a file represents one main thing, such as a screen or component.</td><td>Useful when a module offers several utilities, constants or components.</td></tr>
+    <tr><td>Importing code chooses its local name.</td><td>Import normally uses the exported name; aliasing is explicit with <code>as</code>.</td></tr>
+    <tr><td>One default export per module.</td><td>Any number of named exports.</td></tr>
+  </tbody></table>
+  <div class="callout good"><strong>Interview-ready summary:</strong> “A module export defines what another module can access. A default export provides one primary exported value, while named exports expose specific identifiers and are imported by name, optionally with an alias.”</div>
+</section>
+
+<section class="correction">
+  <div class="kicker">04 · Code review of your answers</div>
+  <h2>Your understanding is on the right track</h2>
+  <p><strong>Answer 1 — Why export?</strong> Correct. It makes a value, function or component available to other modules.</p>
+  <p><strong>Answer 2 — Default vs named?</strong> Mostly correct. You correctly identified that a default import can use a chosen local name, while named imports refer to the exported identifier. The missing detail was the exact combined import syntax and the need for braces around named imports.</p>
+  <p><strong>Answer 3 — Why not copy all code into the root file?</strong> Your answer about clean and readable code is correct. The deeper engineering reasons are separation of concerns, reuse, testability, easier navigation and limiting how much each module needs to know about other modules.</p>
+  <div class="callout good"><strong>Keep this mental model:</strong> A file should expose a clear module interface. Other files should depend on that interface, not on duplicated copies of its implementation.</div>
+</section>
+
+<section class="principle">
+  <div class="kicker">05 · Project architecture principle</div>
+  <h2>Keep the entry point thin; keep responsibilities separated</h2>
+  <p>We created <code>src</code> to keep application source code separate from the native project configuration and other root-level files. Inside it, we created folders for app composition, database, features, reusable components, services, utilities and theme.</p>
+  <p>Feature folders such as <code>transactions</code>, <code>categories</code>, <code>notifications</code>, <code>voice</code>, <code>analytics</code> and <code>settings</code> give related code a natural home.</p>
+  <p>This is an initial organizational choice, not a rule that every folder must be filled immediately. We should add files when a real responsibility appears, rather than creating abstractions without a use case.</p>
+  <div class="callout"><strong>Architecture principle:</strong> Organize code around responsibilities and boundaries. A good folder structure should make it easier to answer “Where does this behaviour belong?”</div>
+</section>
+
+<section class="exercise">
+  <div class="kicker">06 · Recall check</div>
+  <h2>Test the mental model</h2>
+  <ol>
+    <li>Which file registers the root component with React Native?</li>
+    <li>What is the responsibility of the root <code>App.js</code> in our arrangement?</li>
+    <li>Can a module have more than one default export?</li>
+    <li>What does <code>import Main, {helper as h} from './module'</code> import?</li>
+    <li>Give two engineering benefits of keeping feature code out of the root component file.</li>
+  </ol>
+  <p class="muted small">Try answering from memory before reopening the notes. Retrieval practice makes the concepts easier to remember.</p>
+</section>
+
+
+<section class="chapter">
+  <div class="kicker">07 · Components, JSX and props</div>
+  <h2>Build one transaction card and reuse it</h2>
+  <p>A React Native component is a reusable piece of interface. We created <code>ExpenseCard</code> as a function component and used it three times in the application screen.</p>
+  <h3>First version — fixed content</h3>
+  <pre><code>import { View, Text } from 'react-native';
+
+function ExpenseCard() {
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;Grocery Store&lt;/Text&gt;
+      &lt;Text&gt;₹450&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}
+
+export default ExpenseCard;</code></pre>
+  <p><code>View</code> groups interface elements; <code>Text</code> renders text. In React Native, visible text should be placed inside a <code>Text</code> component.</p>
+  <h3>Second version — dynamic content with props</h3>
+  <pre><code>import { View, Text } from 'react-native';
+
+function ExpenseCard({ merchant, amount }) {
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;{merchant}&lt;/Text&gt;
+      &lt;Text&gt;{amount}&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}
+
+export default ExpenseCard;</code></pre>
+  <p><strong>Props</strong> are inputs passed from a parent component to a child component. React supplies them as an object. The parameter <code>({ merchant, amount })</code> uses JavaScript object destructuring to extract the two properties.</p>
+  <pre><code>&lt;ExpenseCard merchant="Metro" amount="60" /&gt;</code></pre>
+  <p>For this example, the component receives an object equivalent to <code>{ merchant: "Metro", amount: "60" }</code>. Curly braces in JSX allow JavaScript expressions to be evaluated and displayed.</p>
+  <h3>Integrating the component into the app screen</h3>
+  <pre><code>import ExpenseCard from '../components/ExpenseCard';
+
+function App() {
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;Expense Tracker&lt;/Text&gt;
+      &lt;ExpenseCard merchant="Grocery Store" amount="450" /&gt;
+      &lt;ExpenseCard merchant="Metro" amount="60" /&gt;
+      &lt;ExpenseCard merchant="Electricity Bill" amount="1200" /&gt;
+    &lt;/View&gt;
+  );
+}</code></pre>
+  <p>The relative import starts in <code>src/app</code>. One <code>..</code> moves up to <code>src</code>, then <code>components/ExpenseCard</code> selects the component module. The same component is rendered three times with different data.</p>
+  <div class="callout good"><strong>Project result:</strong> The app now has a reusable transaction-card component and a screen that supplies different merchant and amount values. This is the foundation for rendering a transaction list from stored data later.</div>
+</section>
+
+<section class="chapter">
+  <div class="kicker">08 · App launch and Android testing</div>
+  <h2>Open the Expense Tracker on the physical Android phone</h2>
+  <p>React Native development uses two cooperating pieces: the Android app running on the phone, and Metro, the JavaScript development server that provides the app bundle during development. Keep the phone connected and allow USB debugging when prompted.</p>
+  <h3>Option A — Build, install and launch from VS Code</h3>
+  <ol>
+    <li>Connect the Android phone to the computer with a USB cable.</li>
+    <li>Unlock the phone. Make sure Developer options and USB debugging are enabled. Accept the “Allow USB debugging?” prompt if it appears.</li>
+    <li>Open the <code>ExpenseTracker</code> project folder in VS Code — the folder containing <code>package.json</code>.</li>
+    <li>In VS Code, choose <strong>Terminal → New Terminal</strong>.</li>
+    <li>Check that the terminal is at the project root. If it is not, navigate to <code>C:\Users\HP\Projects\ExpenseTracker</code>.</li>
+    <li>Run this command:</li>
+  </ol>
+  <pre><code>npm.cmd run android</code></pre>
+  <p>This project command starts the Android development workflow, builds the app if needed, installs it on the connected phone and launches it. It also starts or connects to Metro as part of the React Native CLI workflow.</p>
+  <h3>Option B — App is already installed</h3>
+  <ol>
+    <li>Open the project folder in VS Code and create a new terminal at the project root.</li>
+    <li>Start Metro:</li>
+  </ol>
+  <pre><code>npm.cmd start</code></pre>
+  <ol start="3">
+    <li>On the phone, tap the <strong>Expense Tracker</strong> app icon to open the installed app.</li>
+  </ol>
+  <p>Keep the Metro terminal running while testing JavaScript changes. Save a source file in VS Code and Fast Refresh should usually update the running app automatically.</p>
+  <h3>Which command should I use?</h3>
+  <table class="table"><thead><tr><th>Situation</th><th>What to do</th></tr></thead><tbody>
+    <tr><td>First run, fresh install, or native Android changes</td><td>Use <code>npm.cmd run android</code>.</td></tr>
+    <tr><td>App is installed and you only need to run/reload JavaScript</td><td>Start Metro with <code>npm.cmd start</code>, then open the app on the phone.</td></tr>
+    <tr><td>App is already open and Metro is running</td><td>Save your file and allow Fast Refresh to update the screen.</td></tr>
+  </tbody></table>
+  <h3>Useful checks if the phone is not detected</h3>
+  <ul>
+    <li>Unlock the phone and reconnect the cable; choose a USB mode that permits data transfer if the phone asks.</li>
+    <li>Check that USB debugging is enabled and accept the computer authorization prompt on the phone.</li>
+    <li>From the project-root terminal, run <code>adb devices</code>. The phone should appear with the status <code>device</code>. If it says <code>unauthorized</code>, check the phone screen for the authorization prompt.</li>
+    <li>Keep the terminal window running while Metro is needed. Closing it stops that Metro process.</li>
+  </ul>
+  <div class="callout warn"><strong>PowerShell note:</strong> On this Windows setup, the PowerShell execution policy blocked the <code>npm</code> script. Use <code>npm.cmd</code> in VS Code's PowerShell terminal, for example <code>npm.cmd run android</code> and <code>npm.cmd start</code>.</div>
+  <div class="callout"><strong>Why Metro matters:</strong> The installed Android app is the native shell; Metro serves the JavaScript bundle during development. The phone can have the app installed even when Metro is not running, but development updates require Metro to be available.</div>
+</section>
+
+<section class="correction">
+  <div class="kicker">09 · Code review — App.js integration</div>
+  <h2>One styling typo to correct</h2>
+  <p>Your submitted screen correctly imports and renders <code>ExpenseCard</code> three times. The component path <code>../components/ExpenseCard</code> is correct for <code>src/app/App.js</code>.</p>
+  <p>There is one typo in the stylesheet: React Native's style property is <code>fontSize</code>, not <code>fontSizes</code>. Change <code>fontSizes: 28</code> to <code>fontSize: 28</code>. With the incorrect property name, React Native will not apply the intended title font size. The other shown style properties are valid. The trailing comma after <code>StatusBar</code> in the import is allowed, though it can be removed for tidiness.</p>
+  <div class="callout good"><strong>Money-data decision:</strong> The current props use strings because they are only being displayed. When we implement calculations and persistence, monetary values should be stored as integer paise (for example, ₹450 = 45000 paise) to avoid floating-point precision problems.</div>
+</section>
+
+<footer>Expense Tracker · Engineering Learning Journal · Keep the reasoning close to the code.</footer>
+</main>
+</body>
+</html>
