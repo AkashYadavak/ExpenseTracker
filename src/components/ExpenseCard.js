@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet } from 'react-native';
 
 function ExpenseCard({ merchant, category, amount }) {
+  const formattedAmount = (amount / 100).toFixed(2);
   return (
     <View style={styles.card}>
       <View>
@@ -8,7 +9,7 @@ function ExpenseCard({ merchant, category, amount }) {
         <Text style={styles.category}>{category}</Text>
       </View>
 
-      <Text style={styles.amount}>− ₹{amount}</Text>
+      <Text style={styles.amount}>− ₹{formattedAmount}</Text>
     </View>
   );
 }

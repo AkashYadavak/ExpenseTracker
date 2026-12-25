@@ -1,44 +1,58 @@
 import { Text, StyleSheet, StatusBar, ScrollView } from 'react-native';
+import { useState } from 'react';
 import ExpenseCard from '../components/ExpenseCard';
+import ExpenseForm from '../features/transactions/ExpenseForm'
 
-const transactions = [
-  {
-    id: '1',
-    merchant: 'Grocery Store',
-    category: 'Shopping',
-    amount: 450,
-  },
-  {
-    id: '2',
-    merchant: 'Metro',
-    category: 'Travel',
-    amount: 60,
-  },
-  {
-    id: '3',
-    merchant: 'Electricity Bill',
-    category: 'Utilities',
-    amount: 1200,
-  },
-];
+
+
 
 export default function App() {
+
+  const [transactions, setTransactions] = useState([
+    {
+      id: '1',
+      merchant: 'Grocery Store',
+      categoryId: 'Shopping',
+      amount: 45000,
+    },
+    {
+      id: '2',
+      merchant: 'Metro',
+      categoryId: 'Travel',
+      amount: 6000,
+    },
+    {
+      id: '3',
+      merchant: 'Electricity Bill',
+      categoryId: 'Utilities',
+      amount: 120000,
+    },
+  ]);
+
+  const handleAddExpense = (transaction) => {
+   
+    setTransactions((prevTrans)=>([...prevTrans, transaction]));
+  }
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <StatusBar barStyle="dark-content" />
-
+      <Text>Expense Tracker</Text>
+      <Text>Your finances, your control</Text>
       <Text style={styles.title}>Recent Transactions</Text>
-
       <Text style={styles.subtitle}>Your latest activity</Text>
 
       {transactions.map(transaction => (
         <ExpenseCard
           key={transaction.id}
           merchant={transaction.merchant}
-          category={transaction.category}
+          category={transaction.categoryId}
           amount={transaction.amount}
         />
       ))}
+
+      <ExpenseForm onAddExpense={handleAddExpense}/>
+
     </ScrollView>
   );
 }
