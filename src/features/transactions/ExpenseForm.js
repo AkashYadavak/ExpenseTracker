@@ -8,12 +8,15 @@ import {
   Alert,
 } from 'react-native';
 import { CATEGORIES } from './categories';
+import { CategoryPicker } from './CategoryPicker';
 
 function ExpenseForm({ onAddExpense }) {
   console.log('Categories: ', CATEGORIES);
   const [merchant, setMerchant] = useState('');
   const [amount, setAmount] = useState('');
-  const [category, setCategory] = useState('');
+  const [categoryId, setCategoryId] = useState('');
+  const [isCategoryPickerVisible, setIsCategoryPickerVisible] = useState(false);
+
   const [date, setDate] = useState('');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -40,7 +43,7 @@ function ExpenseForm({ onAddExpense }) {
       if (!/^\d+(\.\d{1,2})?$/.test(cleanAmount)) {
         Alert.alert(
           'Error',
-          'Enter a valid amount with at least 2 decimal places!',
+          'Enter a valid amount with at most 2 decimal places!',
         );
         return;
       }
@@ -64,19 +67,16 @@ function ExpenseForm({ onAddExpense }) {
         return;
       }
 
-      const cleanCategory = category.trim();
-      if (cleanCategory === '') {
+      if (categoryId === '') {
         Alert.alert('Error', 'Category cannot be empty!');
         return;
       }
-
-      const selectedCategory = CATEGORIES.find(item =>(item.label === cleanCategory));
 
       const transaction = {
         id: Date.now().toString(),
         merchant: cleanMerchant,
         amount: amountInPaisa,
-        categoryId: selectedCategory?.id,
+        categoryId: categoryId,
         date: date.trim(),
       };
 
@@ -84,11 +84,19 @@ function ExpenseForm({ onAddExpense }) {
 
       setMerchant('');
       setAmount('');
-      setCategory('');
+      setCategoryId('');
       setDate('');
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleSelectCategoryId = categoryId => {
+    setCategoryId(categoryId);
+  };
+
+  const onClose = () => {
+    setIsCategoryPickerVisible(false);
   };
 
   return (
@@ -116,11 +124,21 @@ function ExpenseForm({ onAddExpense }) {
       />
 
       <Text>Category</Text>
-      <TextInput
+      <Pressable
         style={styles.input}
-        placeholder="Select Category"
-        value={category}
-        onChangeText={setCategory}
+        onPress={() => setIsCategoryPickerVisible(true)}
+      >
+        <Text>
+          {CATEGORIES.find(item => item.id === categoryId)?.label ||
+            'Select Category'}
+        </Text>
+      </Pressable>
+
+      <CategoryPicker
+        visible={isCategoryPickerVisible}
+        onClose={onClose}
+        selectedCategoryId={categoryId}
+        onSelectCategory={handleSelectCategoryId}
       />
 
       <Text>Date</Text>
