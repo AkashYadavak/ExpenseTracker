@@ -12,19 +12,19 @@ export default function App() {
     {
       id: '1',
       merchant: 'Grocery Store',
-      categoryId: 'Shopping',
+      categoryId: 'shopping',
       amount: 45000,
     },
     {
       id: '2',
       merchant: 'Metro',
-      categoryId: 'Travel',
+      categoryId: 'transport',
       amount: 6000,
     },
     {
       id: '3',
       merchant: 'Electricity Bill',
-      categoryId: 'Utilities',
+      categoryId: 'utilities',
       amount: 120000,
     },
   ]);
@@ -46,7 +46,7 @@ export default function App() {
         <ExpenseCard
           key={transaction.id}
           merchant={transaction.merchant}
-          category={transaction.categoryId}
+          categoryId={transaction.categoryId}
           amount={transaction.amount}
         />
       ))}

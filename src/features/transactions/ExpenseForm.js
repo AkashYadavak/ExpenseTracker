@@ -7,8 +7,8 @@ import {
   StyleSheet,
   Alert,
 } from 'react-native';
-import { CATEGORIES } from './categories';
-import { CategoryPicker } from './CategoryPicker';
+import { CATEGORIES } from '../categories/categories';
+import { CategoryPicker } from '../categories/CategoryPicker';
 
 function ExpenseForm({ onAddExpense }) {
   console.log('Categories: ', CATEGORIES);

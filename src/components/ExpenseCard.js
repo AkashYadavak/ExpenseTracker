@@ -1,12 +1,13 @@
 import { View, Text, StyleSheet } from 'react-native';
+import { CATEGORIES } from '../features/categories/categories';
 
-function ExpenseCard({ merchant, category, amount }) {
+function ExpenseCard({ merchant, categoryId, amount }) {
   const formattedAmount = (amount / 100).toFixed(2);
   return (
     <View style={styles.card}>
       <View>
         <Text style={styles.merchant}>{merchant}</Text>
-        <Text style={styles.category}>{category}</Text>
+        <Text style={styles.category}>{CATEGORIES.find((item)=>(item.id === categoryId)?.label)}</Text>
       </View>
 
       <Text style={styles.amount}>− ₹{formattedAmount}</Text>
