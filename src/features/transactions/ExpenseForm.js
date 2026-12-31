@@ -9,15 +9,16 @@ import {
 } from 'react-native';
 import { CATEGORIES } from '../categories/categories';
 import { CategoryPicker } from '../categories/CategoryPicker';
+import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 
 function ExpenseForm({ onAddExpense }) {
-  console.log('Categories: ', CATEGORIES);
+ 
   const [merchant, setMerchant] = useState('');
   const [amount, setAmount] = useState('');
   const [categoryId, setCategoryId] = useState('');
   const [isCategoryPickerVisible, setIsCategoryPickerVisible] = useState(false);
 
-  const [date, setDate] = useState('');
+  const [date, setDate] = useState(new Date());
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -77,7 +78,11 @@ function ExpenseForm({ onAddExpense }) {
         merchant: cleanMerchant,
         amount: amountInPaisa,
         categoryId: categoryId,
-        date: date.trim(),
+        date: [
+          date.getFullYear(),
+          String(date.getMonth() + 1).padStart(2, '0'),
+          String(date.getDate()).padStart(2, '0'),
+        ].join('-'),
       };
 
       onAddExpense(transaction);
@@ -85,7 +90,7 @@ function ExpenseForm({ onAddExpense }) {
       setMerchant('');
       setAmount('');
       setCategoryId('');
-      setDate('');
+      setDate(new Date());
     } finally {
       setIsSubmitting(false);
     }
@@ -97,6 +102,21 @@ function ExpenseForm({ onAddExpense }) {
 
   const onClose = () => {
     setIsCategoryPickerVisible(false);
+  };
+
+  const openDatePicker = () => {
+    DateTimePickerAndroid.open({
+      value: date,
+      mode: 'date',
+      display: 'default',
+      maximumDate: new Date(),
+
+      onValueChange: (event, selectedDate) => {
+        if (selectedDate) {
+          setDate(selectedDate);
+        }
+      },
+    });
   };
 
   return (
@@ -141,13 +161,22 @@ function ExpenseForm({ onAddExpense }) {
         onSelectCategory={handleSelectCategoryId}
       />
 
-      <Text>Date</Text>
-      <TextInput
+      <Text>Transaction Date</Text>
+      <Pressable
+      
         style={styles.input}
-        placeholder="Select transaction date"
-        value={date}
-        onChangeText={setDate}
-      />
+        onPress={openDatePicker}
+        
+      >
+        <Text>
+          {date.toLocaleDateString('en-IN', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+          })}
+        </Text>
+
+      </Pressable>
 
       <Pressable
         style={styles.button}
